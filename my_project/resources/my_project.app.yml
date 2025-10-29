@@ -1,0 +1,19 @@
+resources:
+  apps:
+    streamlit_app:
+      name: my_project_streamlit_app
+      description: "Simple Streamlit app deployed on Databricks"
+      
+      resources:
+        - name: "streamlit-app-job"
+          description: "Streamlit application"
+          sql_warehouse_id: "YOUR_SQL_WAREHOUSE_ID"  # Replace with your SQL warehouse ID
+      
+      config:
+        command:
+          - "streamlit"
+          - "run"
+          - "src/app.py"
+          - "--server.port=8501"
+          - "--server.address=0.0.0.0"
+
